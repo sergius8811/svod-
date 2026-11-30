@@ -8,7 +8,8 @@ export type SubjectId =
   | 'history'
   | 'english'
   | 'geography'
-  | 'social';
+  | 'social'
+  | 'stress';
 
 export interface FormulaBlock {
   title: string;

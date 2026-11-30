@@ -4,24 +4,30 @@ export interface ProgressState {
   opened: string[];
   bookmarked: string[];
   quizCorrect: string[];
+  chaptersRead: string[];
 }
 
 function keyOf(subjectId: string, topicId: string) {
   return `${subjectId}/${topicId}`;
 }
 
+function chapterKey(bookId: string, chapterId: string) {
+  return `${bookId}/${chapterId}`;
+}
+
 function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { opened: [], bookmarked: [], quizCorrect: [] };
+    if (!raw) return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [] };
     const parsed = JSON.parse(raw) as ProgressState;
     return {
       opened: parsed.opened ?? [],
       bookmarked: parsed.bookmarked ?? [],
       quizCorrect: parsed.quizCorrect ?? [],
+      chaptersRead: parsed.chaptersRead ?? [],
     };
   } catch {
-    return { opened: [], bookmarked: [], quizCorrect: [] };
+    return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [] };
   }
 }
 
@@ -59,6 +65,24 @@ export function markQuizCorrect(subjectId: string, topicId: string, index: numbe
     state.quizCorrect.push(k);
     write(state);
   }
+}
+
+export function markChapterRead(bookId: string, chapterId: string) {
+  const state = read();
+  const k = chapterKey(bookId, chapterId);
+  if (!state.chaptersRead.includes(k)) {
+    state.chaptersRead.push(k);
+    write(state);
+  }
+}
+
+export function isChapterRead(bookId: string, chapterId: string) {
+  return read().chaptersRead.includes(chapterKey(bookId, chapterId));
+}
+
+export function getBookProgress(bookId: string, total: number) {
+  const readCount = read().chaptersRead.filter((k) => k.startsWith(`${bookId}/`)).length;
+  return { read: readCount, total };
 }
 
 export function getProgress() {

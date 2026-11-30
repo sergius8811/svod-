@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { subjects } from '../data';
+import { books, subjects } from '../data';
 import { getProgress } from '../lib/progress';
 import { useMemo } from 'react';
 
@@ -10,8 +10,10 @@ export function Home() {
     return {
       subjects: subjects.length,
       topics: totalTopics,
+      books: books.length,
       opened: p.opened.length,
       bookmarks: p.bookmarked.length,
+      chapters: p.chaptersRead.length,
     };
   }, []);
 
@@ -23,14 +25,14 @@ export function Home() {
           <p className="hero-brand">Свод</p>
           <h1 className="hero-title">Учись с опорой на ясный справочник</h1>
           <p className="hero-lead">
-            Предметы, формулы, правила и короткие проверки — всё в одном месте, без лишнего шума.
+            Вузовская математика, стрессоустойчивость и библиотека для чтения — в одном спокойном месте.
           </p>
           <div className="hero-cta">
             <Link className="btn primary" to="/subjects">
               Открыть предметы
             </Link>
-            <Link className="btn ghost" to="/bookmarks">
-              Мои закладки
+            <Link className="btn ghost" to="/library">
+              Читать книги
             </Link>
           </div>
         </div>
@@ -40,8 +42,8 @@ export function Home() {
         <div className="section-head">
           <h2>Что внутри</h2>
           <p>
-            {stats.subjects} предметов · {stats.topics} тем · открыто {stats.opened} · в закладках{' '}
-            {stats.bookmarks}
+            {stats.subjects} разделов · {stats.topics} тем · {stats.books} книг · открыто {stats.opened} ·
+            прочитано глав {stats.chapters}
           </p>
         </div>
         <div className="subject-rail">
@@ -61,23 +63,26 @@ export function Home() {
 
       <section className="section how">
         <div className="section-head">
-          <h2>Как пользоваться</h2>
-          <p>Один маршрут: предмет → тема → справочник → проверка.</p>
+          <h2>Библиотека</h2>
+          <p>Длинные тексты, которые можно читать главами.</p>
         </div>
-        <ol className="steps">
-          <li>
-            <span>01</span>
-            Выбери предмет и тему
-          </li>
-          <li>
-            <span>02</span>
-            Читай формулы, правила и подсказки
-          </li>
-          <li>
-            <span>03</span>
-            Закрепи закладкой и проверь себя квизом
-          </li>
-        </ol>
+        <div className="book-grid home-books">
+          {books.slice(0, 4).map((book) => (
+            <Link key={book.id} to={`/library/${book.id}`} className="book-card-link">
+              <article className="book-card">
+                <p className="book-tag">{book.tag}</p>
+                <h2>{book.title}</h2>
+                <p className="book-meta">
+                  {book.author} · ~{book.minutes} мин
+                </p>
+                <p>{book.blurb}</p>
+              </article>
+            </Link>
+          ))}
+        </div>
+        <p className="more-link">
+          <Link to="/library">Вся библиотека →</Link>
+        </p>
       </section>
     </main>
   );

@@ -23,6 +23,9 @@ export function Layout() {
           <NavLink to="/subjects" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
             Предметы
           </NavLink>
+          <NavLink to="/library" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Книги
+          </NavLink>
           <NavLink to="/bookmarks" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
             Закладки
           </NavLink>

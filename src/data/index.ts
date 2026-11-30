@@ -9,9 +9,13 @@ import { history } from './history';
 import { english } from './english';
 import { geography } from './geography';
 import { social } from './social';
+import { stress } from './stress';
+import { books, getBook, getChapter } from './books';
+import type { Book } from './books';
 
 export const subjects: Subject[] = [
   math,
+  stress,
   physics,
   chemistry,
   biology,
@@ -36,10 +40,13 @@ export function getTopic(subjectId: string, topicId: string): { subject: Subject
 }
 
 export interface SearchHit {
-  subjectId: SubjectId;
-  subjectName: string;
-  topicId: string;
-  topicTitle: string;
+  kind: 'topic' | 'book';
+  subjectId?: SubjectId;
+  subjectName?: string;
+  topicId?: string;
+  topicTitle?: string;
+  bookId?: string;
+  bookTitle?: string;
   snippet: string;
 }
 
@@ -54,7 +61,6 @@ function textMatches(text: string, q: string): boolean {
   const lower = text.toLowerCase();
   if (lower === q) return true;
   const words = tokenize(text);
-  // Short queries: whole word or word prefix only (avoid «ома» ⊂ «атома»).
   if (q.length <= 3) return words.some((w) => w === q || w.startsWith(q));
   return lower.includes(q) || words.some((w) => w.startsWith(q));
 }
@@ -80,6 +86,7 @@ export function searchMaterials(query: string): SearchHit[] {
       if (!fields.some((field) => textMatches(field, q))) continue;
 
       hits.push({
+        kind: 'topic',
         subjectId: subject.id,
         subjectName: subject.name,
         topicId: topic.id,
@@ -88,7 +95,26 @@ export function searchMaterials(query: string): SearchHit[] {
       });
     }
   }
+
+  for (const book of books) {
+    const fields = [
+      book.title,
+      book.author,
+      book.tag,
+      book.blurb,
+      ...book.chapters.flatMap((c) => [c.title, ...c.paragraphs]),
+    ];
+    if (!fields.some((field) => textMatches(field, q))) continue;
+    hits.push({
+      kind: 'book',
+      bookId: book.id,
+      bookTitle: book.title,
+      snippet: book.blurb,
+    });
+  }
+
   return hits;
 }
 
-export type { Subject, SubjectId, Topic };
+export { books, getBook, getChapter };
+export type { Subject, SubjectId, Topic, Book };

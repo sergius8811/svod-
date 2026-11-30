@@ -6,6 +6,9 @@ import { SubjectPage } from './pages/SubjectPage';
 import { TopicPage } from './pages/TopicPage';
 import { SearchPage } from './pages/SearchPage';
 import { Bookmarks } from './pages/Bookmarks';
+import { Library } from './pages/Library';
+import { BookPage } from './pages/BookPage';
+import { ChapterPage } from './pages/ChapterPage';
 
 export default function App() {
   return (
@@ -16,6 +19,9 @@ export default function App() {
           <Route path="subjects" element={<Subjects />} />
           <Route path="subjects/:subjectId" element={<SubjectPage />} />
           <Route path="subjects/:subjectId/:topicId" element={<TopicPage />} />
+          <Route path="library" element={<Library />} />
+          <Route path="library/:bookId" element={<BookPage />} />
+          <Route path="library/:bookId/:chapterId" element={<ChapterPage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="bookmarks" element={<Bookmarks />} />
           <Route path="*" element={<Navigate to="/" replace />} />
