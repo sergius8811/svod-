@@ -43,6 +43,22 @@ export interface SearchHit {
   snippet: string;
 }
 
+function tokenize(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-zа-яё0-9+./⁻⁰¹²³⁴⁵⁶⁷⁸⁹±]+/i)
+    .filter(Boolean);
+}
+
+function textMatches(text: string, q: string): boolean {
+  const lower = text.toLowerCase();
+  if (lower === q) return true;
+  const words = tokenize(text);
+  // Short queries: whole word or word prefix only (avoid «ома» ⊂ «атома»).
+  if (q.length <= 3) return words.some((w) => w === q || w.startsWith(q));
+  return lower.includes(q) || words.some((w) => w.startsWith(q));
+}
+
 export function searchMaterials(query: string): SearchHit[] {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
@@ -50,20 +66,18 @@ export function searchMaterials(query: string): SearchHit[] {
   const hits: SearchHit[] = [];
   for (const subject of subjects) {
     for (const topic of subject.topics) {
-      const haystack = [
+      const fields = [
         topic.title,
         topic.summary,
         ...topic.sections.flatMap((s) => [
           s.heading,
           ...s.paragraphs,
           ...(s.bullets ?? []),
-          ...(s.formulas?.flatMap((f) => [f.title, ...f.items.map((i) => `${i.name} ${i.value}`)]) ?? []),
+          ...(s.formulas?.flatMap((f) => [f.title, ...f.items.map((i) => `${i.name} ${i.value} ${i.note ?? ''}`)]) ?? []),
         ]),
-      ]
-        .join(' ')
-        .toLowerCase();
+      ];
 
-      if (!haystack.includes(q) && !topic.title.toLowerCase().includes(q)) continue;
+      if (!fields.some((field) => textMatches(field, q))) continue;
 
       hits.push({
         subjectId: subject.id,
