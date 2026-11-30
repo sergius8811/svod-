@@ -25,7 +25,7 @@ export function Home() {
           <p className="hero-brand">Свод</p>
           <h1 className="hero-title">Учись с опорой на ясный справочник</h1>
           <p className="hero-lead">
-            Вузовская математика, стрессоустойчивость и библиотека для чтения — в одном спокойном месте.
+            Предметы на вузовском уровне, стрессоустойчивость и библиотека для чтения — в одном спокойном месте.
           </p>
           <div className="hero-cta">
             <Link className="btn primary" to="/subjects">

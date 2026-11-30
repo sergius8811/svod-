@@ -3,83 +3,90 @@ import type { Subject } from './types';
 export const english: Subject = {
   id: 'english',
   name: 'Английский',
-  short: 'Грамматика · времена · слова',
+  short: 'Вуз · academic English',
   accent: '#2C5F7C',
-  blurb: 'Рабочая грамматика и устойчивые конструкции.',
+  blurb: 'Академический английский: грамматика advanced, дискурс, чтение статей и письмо.',
   topics: [
     {
-      id: 'tenses',
-      title: 'Времена глагола',
-      summary: 'Present/Past/Future Simple, Continuous, Perfect — когда что брать.',
+      id: 'grammar-adv',
+      title: 'Advanced grammar',
+      summary: 'Aspect, modality, conditionals, reporting, articles in academic use.',
       sections: [
         {
-          heading: 'Быстрый выбор времени',
-          paragraphs: ['Смотрите на маркер времени и на то, важен ли процесс, результат или факт.'],
-          bullets: [
-            'Present Simple — факты, привычки (usually, every day)',
-            'Present Continuous — сейчас / временная ситуация (now, at the moment)',
-            'Past Simple — завершённое в прошлом (yesterday, ago)',
-            'Present Perfect — связь с настоящим / опыт (already, yet, ever, never)',
-            'Future Simple — will для решения/прогноза; be going to для плана/доказательства',
+          heading: 'Тонкие различия',
+          paragraphs: [
+            'Present Perfect vs Past Simple — связь с настоящим vs закрытое прошлое. Continuous подчёркивает процесс/временность. Perfect Continuous — длительность до точки отсчёта.',
           ],
           formulas: [
             {
               title: 'Схемы',
               items: [
-                { name: 'Present Simple', value: 'V / Vₛ; do/does + V' },
-                { name: 'Past Simple', value: 'V₂ / did + V' },
-                { name: 'Present Perfect', value: 'have/has + V₃' },
-                { name: 'Continuous', value: 'be + V-ing' },
+                { name: 'Mixed conditionals', value: 'If + past perfect, would + V (и наоборот по смыслу)' },
+                { name: 'Modality', value: 'must/might/can’t have + V3 для выводов о прошлом' },
+                { name: 'Passive', value: 'be + V3; в academic часто для фокуса на процессе' },
               ],
             },
+          ],
+          bullets: [
+            'Article use: generic plural без the; the для уникального/известного референта',
+            'Relative clauses: defining vs non-defining (запятые!)',
+            'Nominalisation: investigate → investigation — стиль статей',
           ],
         },
       ],
       quiz: [
         {
-          q: 'I ___ this film before. (Present Perfect)',
-          options: ['saw', 'have seen', 'am seeing', 'see'],
+          q: 'The results ___ yet. (academic)',
+          options: ['wasn’t published', 'haven’t been published', 'aren’t publishing', 'hadn’t publish'],
           answer: 1,
-          explain: 'Опыт без точного времени — Present Perfect: have seen.',
+          explain: 'Present Perfect Passive + yet — типичный академический шаблон.',
         },
       ],
     },
     {
-      id: 'articles-prepositions',
-      title: 'Артикли и предлоги',
-      summary: 'a/an/the и частые предложные обороты.',
+      id: 'academic-vocab',
+      title: 'Academic vocabulary & discourse',
+      summary: 'Hedging, linking, stance, collocations.',
       sections: [
         {
-          heading: 'Артикли',
-          paragraphs: ['a/an — что-то одно из класса; the — известный/уникальный объект; нулевой — обобщения во мн. ч., имена собственные (с исключениями).'],
-        },
-        {
-          heading: 'Предлоги-минимум',
-          paragraphs: ['Учите кусками: время, место, устойчивые глаголы.'],
+          heading: 'Как звучит наука по-английски',
+          paragraphs: [
+            'Hedging смягчает утверждения: may, suggest, appear to. Stance показывает позицию автора. Логические связки строят аргумент.',
+          ],
           bullets: [
-            'in 2020, in May; on Monday; at 5 pm',
-            'in a room; on the table; at the bus stop',
-            'interested in, good at, depend on, listen to',
+            'however, therefore, whereas, in contrast, consequently',
+            'This paper argues / examines / provides evidence that…',
+            'Collocations: conduct research, draw a conclusion, raise a question',
           ],
         },
       ],
     },
     {
-      id: 'vocab',
-      title: 'Лексика для учёбы',
-      summary: 'Полезные слова и связки для устных ответов и эссе.',
+      id: 'reading-listening',
+      title: 'Чтение статей и лекций',
+      summary: 'Скан, структура IMRaD, конспект.',
       sections: [
         {
-          heading: 'Связки',
-          paragraphs: ['Логичные связки повышают балл за организацию текста.'],
-          bullets: [
-            'however, therefore, although, because',
-            'for example, in addition, on the other hand',
-            'firstly / finally; in conclusion',
+          heading: 'Стратегии',
+          paragraphs: [
+            'Сначала abstract, headings, figures — потом детали. IMRaD: Introduction, Methods, Results, Discussion. В лекции ловите сигналы: “the key point is…”.',
           ],
         },
       ],
-      tips: ['Каждое новое слово учите в словосочетании, а не одиночным переводом.'],
+    },
+    {
+      id: 'writing-speaking',
+      title: 'Academic writing & presentations',
+      summary: 'Эссе, lit review, слайды без чтения с листа.',
+      sections: [
+        {
+          heading: 'Письмо и речь',
+          paragraphs: [
+            'Параграф = claim + evidence + explanation. Lit review группирует источники по идеям, не по «один за другим». На презентации — один месседж на слайд.',
+          ],
+        },
+      ],
+      tips: ['Черновик → правка логики → правка языка. Не всё сразу.'],
     },
   ],
 };
