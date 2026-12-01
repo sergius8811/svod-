@@ -10,11 +10,15 @@ import { english } from './english';
 import { geography } from './geography';
 import { social } from './social';
 import { stress } from './stress';
+import { descriptive } from './descriptive';
+import { economics } from './economics';
 import { books, getBook, getChapter } from './books';
 import type { Book } from './books';
 
 export const subjects: Subject[] = [
   math,
+  descriptive,
+  economics,
   stress,
   physics,
   chemistry,

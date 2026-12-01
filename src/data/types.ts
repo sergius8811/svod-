@@ -9,7 +9,9 @@ export type SubjectId =
   | 'english'
   | 'geography'
   | 'social'
-  | 'stress';
+  | 'stress'
+  | 'descriptive'
+  | 'economics';
 
 export interface FormulaBlock {
   title: string;

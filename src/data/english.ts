@@ -88,5 +88,23 @@ export const english: Subject = {
       ],
       tips: ['Черновик → правка логики → правка языка. Не всё сразу.'],
     },
+    {
+      id: 'exam-uni',
+      title: 'University exams & IELTS academic skills',
+      summary: 'Описание графика, эссе opinion/discussion, устный монолог.',
+      sections: [
+        {
+          heading: 'Экзаменационные жанры',
+          paragraphs: [
+            'Task 1 (график): overview + key comparisons, без пересказа каждой точки. Task 2: позиция, аргументы, пример, вывод. В speaking важны связность и развитие идеи, а не идеальный акцент.',
+          ],
+          bullets: [
+            'Paraphrase вопроса в introduction',
+            'Topic sentence в каждом body-параграфе',
+            'Signposting: firstly, another point, overall',
+          ],
+        },
+      ],
+    },
   ],
 };
