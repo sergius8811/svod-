@@ -11,7 +11,8 @@ export type SubjectId =
   | 'social'
   | 'stress'
   | 'descriptive'
-  | 'economics';
+  | 'economics'
+  | 'speech';
 
 export interface FormulaBlock {
   title: string;

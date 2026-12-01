@@ -12,11 +12,23 @@ import { social } from './social';
 import { stress } from './stress';
 import { descriptive } from './descriptive';
 import { economics } from './economics';
+import { speech } from './speech';
 import { books, getBook, getChapter } from './books';
 import type { Book } from './books';
+import { extraChapters, speechBooks } from './book-extra';
+import { deepenSubjects } from './deepen';
+
+for (const book of books) {
+  const extra = extraChapters[book.id];
+  if (extra) book.chapters.push(...extra);
+}
+for (const book of speechBooks) {
+  if (!books.some((item) => item.id === book.id)) books.push(book);
+}
 
 export const subjects: Subject[] = [
   math,
+  speech,
   descriptive,
   economics,
   stress,
@@ -30,6 +42,8 @@ export const subjects: Subject[] = [
   geography,
   social,
 ];
+
+deepenSubjects(subjects);
 
 export function getSubject(id: string): Subject | undefined {
   return subjects.find((s) => s.id === id);
