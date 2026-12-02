@@ -49,6 +49,33 @@ export const subjects: Subject[] = [
 
 deepenSubjects(subjects);
 
+const GROWTH_TAGS = new Set(['Стресс', 'Спокойствие', 'Речь']);
+
+export type ShelfId = 'study' | 'growth';
+
+export function bookShelf(book: Book): ShelfId {
+  return GROWTH_TAGS.has(book.tag) ? 'growth' : 'study';
+}
+
+export function booksOnShelf(shelf: ShelfId): Book[] {
+  return books.filter((book) => bookShelf(book) === shelf);
+}
+
+export const shelves: { id: ShelfId; title: string; lead: string; path: string }[] = [
+  {
+    id: 'study',
+    title: 'Учёба',
+    lead: 'Длинные книги по предметам: математика, начерталка, экономика и остальные курсы.',
+    path: '/study',
+  },
+  {
+    id: 'growth',
+    title: 'Саморазвитие',
+    lead: 'Длинные книги про речь, стресс, внимание и как не теряться.',
+    path: '/growth',
+  },
+];
+
 export function getSubject(id: string): Subject | undefined {
   return subjects.find((s) => s.id === id);
 }

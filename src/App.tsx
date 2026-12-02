@@ -9,6 +9,7 @@ import { Bookmarks } from './pages/Bookmarks';
 import { Library } from './pages/Library';
 import { BookPage } from './pages/BookPage';
 import { ChapterPage } from './pages/ChapterPage';
+import { ShelfPage } from './pages/ShelfPage';
 
 export default function App() {
   return (
@@ -19,6 +20,8 @@ export default function App() {
           <Route path="subjects" element={<Subjects />} />
           <Route path="subjects/:subjectId" element={<SubjectPage />} />
           <Route path="subjects/:subjectId/:topicId" element={<TopicPage />} />
+          <Route path="study" element={<ShelfPage shelf="study" />} />
+          <Route path="growth" element={<ShelfPage shelf="growth" />} />
           <Route path="library" element={<Library />} />
           <Route path="library/:bookId" element={<BookPage />} />
           <Route path="library/:bookId/:chapterId" element={<ChapterPage />} />

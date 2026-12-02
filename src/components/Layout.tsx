@@ -20,11 +20,14 @@ export function Layout() {
           <span className="brand-word">Свод</span>
         </Link>
         <nav className="nav">
+          <NavLink to="/study" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Учёба
+          </NavLink>
+          <NavLink to="/growth" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            Саморазвитие
+          </NavLink>
           <NavLink to="/subjects" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
             Предметы
-          </NavLink>
-          <NavLink to="/library" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Книги
           </NavLink>
           <NavLink to="/bookmarks" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
             Закладки
