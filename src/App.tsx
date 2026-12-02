@@ -31,7 +31,9 @@ export default function App() {
           <Route path="subjects/:subjectId" element={<SubjectPage />} />
           <Route path="subjects/:subjectId/:topicId" element={<TopicPage />} />
           <Route path="study" element={<ShelfPage shelf="study" />} />
+          <Route path="study/:bookId/:chapterId" element={<ShelfPage shelf="study" />} />
           <Route path="growth" element={<ShelfPage shelf="growth" />} />
+          <Route path="growth/:bookId/:chapterId" element={<ShelfPage shelf="growth" />} />
           <Route path="library" element={<Library />} />
           <Route path="library/:bookId" element={<BookPage />} />
           <Route path="library/:bookId/:chapterId" element={<ChapterPage />} />

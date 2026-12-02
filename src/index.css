@@ -359,6 +359,17 @@ input {
   margin-top: 1.6rem;
 }
 
+.book-pick {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-left: 3px solid var(--sea-deep);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
 .subject-row,
 .topic-row {
   display: flex;
