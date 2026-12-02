@@ -5,6 +5,7 @@ export interface ProgressState {
   bookmarked: string[];
   quizCorrect: string[];
   chaptersRead: string[];
+  booksSeen: string[];
 }
 
 function keyOf(subjectId: string, topicId: string) {
@@ -18,16 +19,17 @@ function chapterKey(bookId: string, chapterId: string) {
 function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [] };
+    if (!raw) return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [], booksSeen: [] };
     const parsed = JSON.parse(raw) as ProgressState;
     return {
       opened: parsed.opened ?? [],
       bookmarked: parsed.bookmarked ?? [],
       quizCorrect: parsed.quizCorrect ?? [],
       chaptersRead: parsed.chaptersRead ?? [],
+      booksSeen: parsed.booksSeen ?? [],
     };
   } catch {
-    return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [] };
+    return { opened: [], bookmarked: [], quizCorrect: [], chaptersRead: [], booksSeen: [] };
   }
 }
 
@@ -70,10 +72,32 @@ export function markQuizCorrect(subjectId: string, topicId: string, index: numbe
 export function markChapterRead(bookId: string, chapterId: string) {
   const state = read();
   const k = chapterKey(bookId, chapterId);
+  let changed = false;
   if (!state.chaptersRead.includes(k)) {
     state.chaptersRead.push(k);
+    changed = true;
+  }
+  if (!state.booksSeen.includes(bookId)) {
+    state.booksSeen.push(bookId);
+    changed = true;
+  }
+  if (changed) write(state);
+}
+
+export function markBookSeen(bookId: string) {
+  const state = read();
+  if (!state.booksSeen.includes(bookId)) {
+    state.booksSeen.push(bookId);
     write(state);
   }
+}
+
+export function isBookSeen(bookId: string) {
+  return read().booksSeen.includes(bookId);
+}
+
+export function getSeenBookIds() {
+  return read().booksSeen;
 }
 
 export function isChapterRead(bookId: string, chapterId: string) {

@@ -19,6 +19,7 @@ import { extraChapters, speechBooks } from './book-extra';
 import { deepenSubjects } from './deepen';
 import { longReadsA } from './long-reads-a';
 import { longReadsB } from './long-reads-b';
+import { growthVolume } from './growth-volume';
 
 for (const book of books) {
   const extra = extraChapters[book.id];
@@ -27,7 +28,9 @@ for (const book of books) {
 for (const book of speechBooks) {
   if (!books.some((item) => item.id === book.id)) books.push(book);
 }
-const longReads = [...longReadsA, ...longReadsB].filter((book) => !books.some((item) => item.id === book.id));
+const longReads = [...growthVolume, ...longReadsA, ...longReadsB].filter(
+  (book) => !books.some((item) => item.id === book.id),
+);
 books.unshift(...longReads);
 
 export const subjects: Subject[] = [
@@ -49,7 +52,7 @@ export const subjects: Subject[] = [
 
 deepenSubjects(subjects);
 
-const GROWTH_TAGS = new Set(['Стресс', 'Спокойствие', 'Речь']);
+const GROWTH_TAGS = new Set(['Стресс', 'Спокойствие', 'Речь', 'Саморазвитие']);
 
 export type ShelfId = 'study' | 'growth';
 

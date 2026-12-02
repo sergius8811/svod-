@@ -1,10 +1,15 @@
 import { Link, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
 import { getBook } from '../data';
-import { isChapterRead } from '../lib/progress';
+import { isChapterRead, markBookSeen } from '../lib/progress';
 
 export function BookPage() {
   const { bookId } = useParams();
   const book = getBook(bookId ?? '');
+
+  useEffect(() => {
+    if (book) markBookSeen(book.id);
+  }, [book]);
 
   if (!book) {
     return (

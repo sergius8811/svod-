@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { booksOnShelf, shelves, type ShelfId } from '../data';
-import { markChapterRead } from '../lib/progress';
+import { getSeenBookIds, isChapterRead, markChapterRead } from '../lib/progress';
 
 export function ShelfPage({ shelf }: { shelf: ShelfId }) {
   const meta = shelves.find((item) => item.id === shelf)!;
@@ -10,6 +10,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
   const book = list.find((item) => item.id === bookId) ?? list[0];
   const [chapterId, setChapterId] = useState(book?.chapters[0]?.id ?? '');
   const chapter = book?.chapters.find((item) => item.id === chapterId) ?? book?.chapters[0];
+  const [seen, setSeen] = useState<string[]>(() => getSeenBookIds());
 
   useEffect(() => {
     const next = booksOnShelf(shelf)[0];
@@ -21,6 +22,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
   useEffect(() => {
     if (!book || !chapter) return;
     markChapterRead(book.id, chapter.id);
+    setSeen(getSeenBookIds());
   }, [book, chapter]);
 
   if (!book || !chapter) {
@@ -46,12 +48,13 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
               type="button"
               role="tab"
               aria-selected={item.id === book.id}
-              className={item.id === book.id ? 'shelf-chip active' : 'shelf-chip'}
+              className={`shelf-chip${item.id === book.id ? ' active' : ''}${seen.includes(item.id) ? ' seen' : ''}`}
               onClick={() => {
                 setBookId(item.id);
                 setChapterId(item.chapters[0]?.id ?? '');
               }}
             >
+              {seen.includes(item.id) ? 'Прочитана · ' : ''}
               {item.title}
             </button>
           ))}
@@ -61,7 +64,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
             <button
               key={item.id}
               type="button"
-              className={item.id === chapter.id ? 'chapter-chip active' : 'chapter-chip'}
+              className={`chapter-chip${item.id === chapter.id ? ' active' : ''}${isChapterRead(book.id, item.id) ? ' seen' : ''}`}
               onClick={() => setChapterId(item.id)}
             >
               {index + 1}
