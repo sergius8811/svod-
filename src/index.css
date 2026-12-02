@@ -622,13 +622,13 @@ input {
 }
 
 .reader {
-  max-width: 720px;
+  max-width: 760px;
 }
 
 .reader-body {
   margin-top: 1.5rem;
-  font-size: 1.08rem;
-  line-height: 1.75;
+  font-size: 1.12rem;
+  line-height: 1.8;
 }
 
 .reader-body p {

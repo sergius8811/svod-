@@ -17,6 +17,8 @@ import { books, getBook, getChapter } from './books';
 import type { Book } from './books';
 import { extraChapters, speechBooks } from './book-extra';
 import { deepenSubjects } from './deepen';
+import { longReadsA } from './long-reads-a';
+import { longReadsB } from './long-reads-b';
 
 for (const book of books) {
   const extra = extraChapters[book.id];
@@ -25,6 +27,8 @@ for (const book of books) {
 for (const book of speechBooks) {
   if (!books.some((item) => item.id === book.id)) books.push(book);
 }
+const longReads = [...longReadsA, ...longReadsB].filter((book) => !books.some((item) => item.id === book.id));
+books.unshift(...longReads);
 
 export const subjects: Subject[] = [
   math,
