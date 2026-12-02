@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { booksOnShelf, shelves, type ShelfId } from '../data';
 import { getSeenBookIds, isChapterRead, markChapterRead } from '../lib/progress';
@@ -25,6 +25,20 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
     setSeen(getSeenBookIds());
   }, [book, chapter]);
 
+  useLayoutEffect(() => {
+    const chapterStart = document.getElementById('chapter-start');
+    if (!chapterStart) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const bar = document.querySelector('.shelf-bar');
+    const barHeight = bar instanceof HTMLElement ? bar.getBoundingClientRect().height : 0;
+    const topbar = document.querySelector('.topbar');
+    const topbarHeight = topbar instanceof HTMLElement ? topbar.getBoundingClientRect().height : 0;
+    const top = chapterStart.getBoundingClientRect().top + window.scrollY - topbarHeight - barHeight - 12;
+    window.scrollTo(0, Math.max(0, top));
+  }, [book?.id, chapter?.id]);
+
   if (!book || !chapter) {
     return (
       <main className="page">
@@ -49,6 +63,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
               role="tab"
               aria-selected={item.id === book.id}
               className={`shelf-chip${item.id === book.id ? ' active' : ''}${seen.includes(item.id) ? ' seen' : ''}`}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 setBookId(item.id);
                 setChapterId(item.chapters[0]?.id ?? '');
@@ -65,6 +80,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
               key={item.id}
               type="button"
               className={`chapter-chip${item.id === chapter.id ? ' active' : ''}${isChapterRead(book.id, item.id) ? ' seen' : ''}`}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => setChapterId(item.id)}
             >
               {index + 1}
@@ -73,7 +89,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
         </div>
       </div>
 
-      <article className="page reader shelf-read">
+      <article className="page reader shelf-read" id="chapter-start">
         <header className="page-head">
           <p className="eyebrow">
             {meta.title} · {book.tag} · глава {chapterIndex + 1} из {book.chapters.length} · около {words} слов
@@ -88,7 +104,7 @@ export function ShelfPage({ shelf }: { shelf: ShelfId }) {
         </div>
         <nav className="reader-nav">
           {next ? (
-            <button type="button" className="btn primary" onClick={() => setChapterId(next.id)}>
+            <button type="button" className="btn primary" onMouseDown={(event) => event.preventDefault()} onClick={() => setChapterId(next.id)}>
               Дальше: {next.title}
             </button>
           ) : (
